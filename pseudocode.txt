@@ -1,0 +1,18 @@
+MULAI
+
+TAMPILKAN "Masukkan jam (0-24): "
+BACA jam
+
+JIKA jam < 0 ATAU jam > 24 MAKA
+    TAMPILKAN "Jam harus antara 0 sampai 24"
+    SELESAI
+AKHIR JIKA
+
+menit = jam * 60
+detik = menit * 60
+
+TAMPILKAN "Hasil konversi:"
+TAMPILKAN jam, "jam =", menit, "menit"
+TAMPILKAN jam, "jam =", detik, "detik"
+
+SELESAI
