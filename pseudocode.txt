@@ -1,18 +1,77 @@
-MULAI
+ALGORITMA KONVERSI_WAKTU
 
-TAMPILKAN "Masukkan jam (0-24): "
-BACA jam
+DEKLARASI
+    pilihan, total, jam, menit, detik : INTEGER
+    sisa : INTEGER
+    jamDesimal : REAL
+    berjalan : BOOLEAN
+    jawab : STRING
 
-JIKA jam < 0 ATAU jam > 24 MAKA
-    TAMPILKAN "Jam harus antara 0 sampai 24"
-    SELESAI
-AKHIR JIKA
+DESKRIPSI
 
-menit = jam * 60
-detik = menit * 60
+BEGIN
+    berjalan ← TRUE
 
-TAMPILKAN "Hasil konversi:"
-TAMPILKAN jam, "jam =", menit, "menit"
-TAMPILKAN jam, "jam =", detik, "detik"
+    WHILE berjalan = TRUE DO
 
-SELESAI
+        OUTPUT "=== KONVERSI WAKTU ==="
+        OUTPUT "1. Detik ke Jam/Menit/Detik"
+        OUTPUT "2. Jam/Menit/Detik ke Detik"
+        OUTPUT "0. Keluar"
+
+        INPUT pilihan
+
+        IF pilihan = 0 THEN
+            berjalan ← FALSE
+
+        ELSE
+            IF pilihan = 1 THEN
+
+                INPUT total
+
+                sisa ← total
+
+                jam ← sisa DIV 3600
+                sisa ← sisa MOD 3600
+
+                menit ← sisa DIV 60
+                sisa ← sisa MOD 60
+
+                detik ← sisa
+
+                OUTPUT "Hasil Konversi:"
+                OUTPUT jam, " Jam"
+                OUTPUT menit, " Menit"
+                OUTPUT detik, " Detik"
+
+                jamDesimal ← total / 3600
+                OUTPUT "Setara dengan ", jamDesimal, " Jam"
+
+            ELSE
+
+                INPUT jam
+                INPUT menit
+                INPUT detik
+
+                total ← (jam * 3600) + (menit * 60) + detik
+
+                OUTPUT "Total: ", total, " Detik"
+
+            END IF
+
+            OUTPUT "Hitung lagi? (y/n)"
+            INPUT jawab
+
+            IF jawab = "n" THEN
+                berjalan ← FALSE
+            ELSE
+                berjalan ← TRUE
+            END IF
+
+        END IF
+
+    END WHILE
+
+    OUTPUT "Program Selesai"
+
+END
