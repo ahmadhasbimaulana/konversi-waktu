@@ -1,15 +1,13 @@
-ALGORITMA KONVERSI_WAKTU
+PROGRAM KonversiWaktu
 
-DEKLARASI
+KAMUS
     pilihan, total, jam, menit, detik : INTEGER
     sisa : INTEGER
     jamDesimal : REAL
     berjalan : BOOLEAN
     jawab : STRING
 
-DESKRIPSI
-
-BEGIN
+ALGORITMA
     berjalan ← TRUE
 
     WHILE berjalan = TRUE DO
@@ -64,8 +62,6 @@ BEGIN
 
             IF jawab = "n" THEN
                 berjalan ← FALSE
-            ELSE
-                berjalan ← TRUE
             END IF
 
         END IF
@@ -73,5 +69,3 @@ BEGIN
     END WHILE
 
     OUTPUT "Program Selesai"
-
-END
